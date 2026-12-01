@@ -1,0 +1,41 @@
+{
+  "budy": {
+    "url": "https://api.budy.app/mcp",
+    "transport": "streamable-http",
+    "oauth": {
+      "issuer": "https://api.budy.app/",
+      "resourceMetadataUrl": "https://api.budy.app/.well-known/oauth-protected-resource/mcp",
+      "authorizationServerMetadataUrl": "https://api.budy.app/.well-known/oauth-authorization-server",
+      "authorizationUrl": "https://api.budy.app/mcp/connect/authorize",
+      "tokenUrl": "https://api.budy.app/connect/token",
+      "codeChallengeMethod": "S256",
+      "clients": {
+        "chatgpt": {
+          "mode": "cimd",
+          "metadataUrl": "https://chatgpt.com/oauth/client.json",
+          "redirectUri": "https://chatgpt.com/connector_platform_oauth_redirect",
+          "oidcEnabled": false,
+          "defaultScopes": [
+            "budy.context.read",
+            "budy.sales.read",
+            "budy.sales.export",
+            "budy.inventory.read",
+            "budy.inventory.export",
+            "budy.cash.read",
+            "budy.users.read",
+            "budy.inventory.threshold.write",
+            "offline_access"
+          ]
+        },
+        "claude": {
+          "metadataUrl": "https://claude.ai/oauth/mcp-oauth-client-metadata",
+          "redirectUri": "https://claude.ai/api/mcp/auth_callback"
+        },
+        "grok-bot": {
+          "clientId": "budy-mcp-grok-bot",
+          "redirectUri": "https://www.cursor.com/agents/mcp/oauth/callback"
+        }
+      }
+    }
+  }
+}

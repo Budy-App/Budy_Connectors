@@ -1,0 +1,33 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "budy": {
+      "type": "streamable-http",
+      "url": "https://api.budy.app/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "client": {
+              "mode": "cimd"
+            },
+            "authorizationUrl": "https://api.budy.app/mcp/connect/authorize",
+            "tokenUrl": "https://api.budy.app/connect/token",
+            "oidcEnabled": false,
+            "defaultScopes": [
+              "budy.context.read",
+              "budy.sales.read",
+              "budy.sales.export",
+              "budy.inventory.read",
+              "budy.inventory.export",
+              "budy.cash.read",
+              "budy.users.read",
+              "budy.inventory.threshold.write",
+              "offline_access"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

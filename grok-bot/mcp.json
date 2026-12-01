@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "budy": {
+      "url": "https://api.budy.app/mcp",
+      "auth": {
+        "CLIENT_ID": "budy-mcp-grok-bot"
+      }
+    }
+  }
+}

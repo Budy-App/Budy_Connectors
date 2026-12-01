@@ -1,0 +1,19 @@
+{
+  "name": "budy-pos",
+  "version": "0.2.4",
+  "description": "Check your Budy shop's revenue, inventory, invoices, shift cash and user counts, and update a variant's low-stock threshold.",
+  "author": {
+    "name": "Budy",
+    "email": "support@budy.app",
+    "url": "https://budy.app"
+  },
+  "homepage": "https://budy.app",
+  "keywords": [
+    "budy",
+    "sales",
+    "inventory",
+    "retail",
+    "reports"
+  ],
+  "logo": "assets/icon.png"
+}

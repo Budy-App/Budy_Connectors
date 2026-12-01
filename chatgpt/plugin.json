@@ -1,0 +1,45 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "budy-business",
+  "version": "0.3.0",
+  "description": "Check your Budy shop's revenue, inventory, invoices, shift cash and user counts, and update a variant's low-stock threshold.",
+  "author": {
+    "name": "Budy",
+    "email": "support@budy.app",
+    "url": "https://budy.app"
+  },
+  "homepage": "https://budy.app",
+  "keywords": [
+    "budy",
+    "sales",
+    "inventory",
+    "retail",
+    "reports"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Budy POS",
+        "shortDescription": "Sales and inventory reports",
+        "longDescription": "Connect your Budy account, select a shop and ask about revenue, inventory, invoices and shift cash. Review a proposed low-stock threshold change before applying it. Your Budy role controls access, including access to user counts.",
+        "developerName": "Budy",
+        "category": "Productivity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://budy.app",
+        "supportURL": "https://budy.app/contact",
+        "privacyPolicyURL": "https://budy.app/privacy",
+        "termsOfServiceURL": "https://budy.app/terms",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png",
+        "defaultPrompt": [
+          "How were my shop's sales yesterday?",
+          "Which products are low in stock?",
+          "How did my shop's cash drawers reconcile yesterday?"
+        ]
+      }
+    }
+  }
+}
