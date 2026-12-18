@@ -34,7 +34,7 @@ change from this connection by its `requestId`.
 | Add the first lot | `get_inventory_status` | `request_opening_stock` |
 | Change a low-stock threshold | `get_inventory_status` | `set_inventory_low_stock_threshold` |
 
-## Offers and strains
+## Offers
 
 | Task | Read first | Change |
 |---|---|---|
@@ -42,12 +42,6 @@ change from this connection by its `requestId`.
 | Edit an offer | `list_shop_offers`, `get_shop_offer`, `search_shop_offer_targets` | `request_edit_offer` |
 | Pause or activate an offer | `get_shop_offer` | `request_offer_status_change` |
 | Remove an offer | `get_shop_offer` | `request_offer_removal` |
-| Create a strain and its flower product | `get_standard_product_creation_context` with `newStrain` | `request_standard_product_creation` with `newStrain` |
-| Create a flower product for a saved strain | `get_product_profile`, `get_standard_product_creation_context` with `savedStrain` | `request_standard_product_creation` with `savedStrain` |
-| Change a strain's description | `get_product_profile` | `request_product_profile_change` with `description` |
-| Change a strain's type, sativa or THC | `get_product_profile` | `request_product_profile_change` with `basics` |
-| Change a listing's flavors and effects | `get_product_profile` | `request_product_profile_change` with `flavorsAndEffects` |
-| Research a strain's published profile | `research_product_profile` | |
 
 ## Staff
 

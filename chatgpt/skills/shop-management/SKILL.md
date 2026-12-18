@@ -1,6 +1,6 @@
 ---
 name: shop-management
-description: Make owner-confirmed changes to a Budy shop's products, variants, prices and costs, stock counts and opening stock, low-stock thresholds, offers, strains, staff access, PINs and NFC cards, shop and register settings and tax collections, and void or refund invoices.
+description: Make owner-confirmed changes to a Budy shop's products, variants, prices and costs, stock counts and opening stock, low-stock thresholds, offers, staff access, PINs and NFC cards, shop and register settings and tax collections, and void or refund invoices.
 ---
 
 # Budy shop management
@@ -77,7 +77,7 @@ the same steps: read, show, confirm, send, report. Pick the tools from
   `confirm`. If Budy reports a conflict, read the current value and confirm the
   change again. Report the saved value.
 
-## Offers and strains
+## Offers
 
 - Read an existing offer with `get_shop_offer` and copy its exact revision.
   Use `search_shop_offer_targets` for the selected target. Preserve omitted
@@ -90,22 +90,6 @@ the same steps: read, show, confirm, send, report. Pick the tools from
 - Use status-only offer reads for a pause or activation when old terms cannot
   be decoded. An active status still depends on schedule, limits, and
   applicable targets.
-- Where supported by the connected app, cannabis strains are handled through
-  the product tools. `get_product_profile` finds saved strains and reads one
-  listing's flavors and effects. `request_product_profile_change` changes one
-  section per request: `description`, `basics` or `flavorsAndEffects`. Keep the
-  edit scoped to the linked product and strain. In `flavorsAndEffects`, null
-  inherits the category while an empty object clears its tags.
-- To create a flower product, send only `savedStrain` or `newStrain` to
-  `get_standard_product_creation_context`, then the same section with a
-  `requestId` to `request_standard_product_creation`. For a new strain, use the
-  exact registered gallery photo selected by the owner. Budy retains the native
-  catalogue review state.
-- Use `research_product_profile` when the owner wants a strain's published
-  profile. It saves nothing. Web lookups count toward the shop's daily limit
-  and can take a few minutes. When the status is `researching`, call again with
-  the same name. Show the owner the values and their sources, and save only
-  what they approve.
 
 ## Staff and shop settings
 

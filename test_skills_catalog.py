@@ -10,6 +10,10 @@ TOOL_NAMES = {tool["name"] for tool in TOOLS}
 TOOL_NAME = re.compile(r"`((?:get|list|find|search|research|request|set|export|preview)_[a-z_]+)`")
 
 
+STRAIN = re.compile(r"strain|flower|cannabis|\bthc\b|_product_profile", re.I)
+STRAIN_TOOLS = {tool["name"] for tool in TOOLS if tool["name"].endswith(("_product_profile", "_product_profile_change"))}
+
+
 def skill_text(skill: str, name: str) -> str:
     return (PACKAGE / "skills" / skill / name).read_text(encoding="utf-8")
 
@@ -41,14 +45,22 @@ class SkillCatalogTests(unittest.TestCase):
                 self.assertNotIn(": ", description)
                 self.assertIn("(references/tools.md)", text)
 
-    def test_chatgpt_requests_exactly_the_catalog_scopes(self):
+    def test_chatgpt_package_leaves_out_the_strain_tools(self):
         requested = BUDY_MCP["oauth"]["clients"]["chatgpt"]["defaultScopes"]
         self.assertEqual(len(requested), len(set(requested)))
-        needed = {scope for tool in TOOLS for scope in tool["scopes"]} | {"offline_access"}
+        needed = {scope for tool in TOOLS for scope in tool["scopes"] if not STRAIN.search(scope)} | {"offline_access"}
         self.assertEqual(set(requested), needed)
         bundle = make_bundles(PACKAGE, DEFAULT_MCP_URL)["openai-public"]
         auth = json.loads(bundle["mcp.json"])["mcpServers"]["budy"]["extensions"]["com.openai"]["auth"]
         self.assertEqual(auth["defaultScopes"], requested)
+        text = {name: content.decode("utf-8") for name, content in bundle.items() if name.endswith((".md", ".json"))}
+        self.assertEqual([name for name, content in text.items() if STRAIN.search(content)], [])
+        covered = {name for content in text.values() for name in TOOL_NAME.findall(content)} | {"list_connected_shops"}
+        self.assertEqual(TOOL_NAMES - covered, STRAIN_TOOLS)
+        for name, content in text.items():
+            if name.startswith("skills/"):
+                checked_in = (ROOT / "chatgpt" / name).read_text(encoding="utf-8")
+                self.assertEqual(checked_in, content)
 
     def test_live_check_reports_scopes_the_server_does_not_offer(self):
         tools = [{"name": "a", "scopes": ["x"]}, {"name": "b", "scopes": ["x", "y"]}]

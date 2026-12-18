@@ -27,9 +27,11 @@ provider's format.
 
 Edit the shared skills, manifests and assets in [`budy-business/`](budy-business/).
 Edit public endpoint and OAuth settings in [`mcp/servers.json`](mcp/servers.json).
-Run with Python 3.9 or later. The tests check that the skills name only tools
-in the tool catalog, that together they cover every tool, and that the ChatGPT
-package requests exactly the scopes those tools need.
+The ChatGPT package uses its own management skill from
+[`budy-business/chatgpt/skills/`](budy-business/chatgpt/skills/) and requests no
+strain scopes. Run with Python 3.9 or later. The tests check that the skills name
+only tools in the tool catalog, that together they cover every tool, and that the
+ChatGPT package requests exactly the scopes its own tools need.
 
 ```sh
 python -m unittest -v

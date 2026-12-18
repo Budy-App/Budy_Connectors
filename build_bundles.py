@@ -20,6 +20,7 @@ SKILLS = ("shop-reports", "shop-management", "shop-expenses")
 SKILL_FILES = tuple(
     f"skills/{skill}/{name}" for skill in SKILLS for name in ("SKILL.md", "references/tools.md")
 )
+CHATGPT_SKILL_FILES = tuple(name for name in SKILL_FILES if "/shop-management/" in name)
 SHARED_FILES = ("README.md", "assets/icon.png", *SKILL_FILES)
 
 
@@ -105,6 +106,9 @@ def make_bundles(source: Path, endpoint: str) -> dict[str, dict[str, bytes]]:
     } | {"logo": "assets/icon.png"}
 
     skill_files = {name: shared[name] for name in SKILL_FILES}
+    chatgpt_files = {
+        name: read_source(source, f"chatgpt/{name}").replace(b"\r\n", b"\n") for name in CHATGPT_SKILL_FILES
+    }
     directory_files = {
         "LICENSE": read_source(source, "LICENSE").replace(b"\r\n", b"\n"),
         "assets/icon.png": read_source(source, "assets/directory-icon.png"),
@@ -118,7 +122,7 @@ def make_bundles(source: Path, endpoint: str) -> dict[str, dict[str, bytes]]:
         for provider in ("chatgpt", "claude", "grok-bot")
     }
     return {
-        "openai-public": shared | skill_files | {
+        "openai-public": shared | chatgpt_files | {
             "README.md": readmes["chatgpt"],
             "LICENSE": directory_files["LICENSE"],
             "plugin.json": json_bytes(public_openai),
