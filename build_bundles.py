@@ -16,12 +16,11 @@ PACKAGE = ROOT / "budy-business"
 BUDY_MCP = json.loads((ROOT / "mcp/servers.json").read_text(encoding="utf-8"))["budy"]
 DEFAULT_MCP_URL = BUDY_MCP["url"]
 GROK_BOT_CLIENT_ID = BUDY_MCP["oauth"]["clients"]["grok-bot"]["clientId"]
-SHARED_FILES = (
-    "README.md",
-    "assets/icon.png",
-    "skills/business-reports/SKILL.md",
-    "references/reporting-contract.md",
+SKILLS = ("shop-reports", "shop-management", "shop-expenses")
+SKILL_FILES = tuple(
+    f"skills/{skill}/{name}" for skill in SKILLS for name in ("SKILL.md", "references/tools.md")
 )
+SHARED_FILES = ("README.md", "assets/icon.png", *SKILL_FILES)
 
 
 def validate_endpoint(value: str) -> str:
@@ -65,6 +64,7 @@ def json_bytes(value: object) -> bytes:
 
 def read_shared(source: Path, endpoint: str) -> dict[str, bytes]:
     files = {name: read_source(source, name) for name in SHARED_FILES}
+    files |= {name: content.replace(b"\r\n", b"\n") for name, content in files.items() if name.endswith(".md")}
     files["README.md"] = files["README.md"].replace(DEFAULT_MCP_URL.encode(), endpoint.encode())
     return files
 
@@ -104,18 +104,11 @@ def make_bundles(source: Path, endpoint: str) -> dict[str, dict[str, bytes]]:
         key: openai[key] for key in ("version", "description", "author", "homepage", "keywords")
     } | {"logo": "assets/icon.png"}
 
-    report_skill = "skills/business-reports/SKILL.md"
-    contract = "references/reporting-contract.md"
-    report_skill_bytes = shared[report_skill].replace(b"\r\n", b"\n")
-    contract_bytes = shared[contract].replace(b"\r\n", b"\n")
+    skill_files = {name: shared[name] for name in SKILL_FILES}
     directory_files = {
         "LICENSE": read_source(source, "LICENSE").replace(b"\r\n", b"\n"),
         "assets/icon.png": read_source(source, "assets/directory-icon.png"),
-        report_skill: report_skill_bytes.replace(
-            b"(../../references/reporting-contract.md)", b"(references/reporting-contract.md)"
-        ),
-        f"skills/business-reports/{contract}": contract_bytes,
-    }
+    } | skill_files
     readmes = {
         provider: (
             read_source(source, f"{provider}/README.md")
@@ -125,11 +118,9 @@ def make_bundles(source: Path, endpoint: str) -> dict[str, dict[str, bytes]]:
         for provider in ("chatgpt", "claude", "grok-bot")
     }
     return {
-        "openai-public": shared | {
+        "openai-public": shared | skill_files | {
             "README.md": readmes["chatgpt"],
             "LICENSE": directory_files["LICENSE"],
-            report_skill: report_skill_bytes,
-            contract: contract_bytes,
             "plugin.json": json_bytes(public_openai),
             "mcp.json": json_bytes(openai_mcp),
         },

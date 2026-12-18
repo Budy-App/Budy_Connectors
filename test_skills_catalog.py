@@ -1,0 +1,60 @@
+import json
+import re
+import unittest
+
+from build_bundles import BUDY_MCP, PACKAGE, ROOT, SKILLS, make_bundles, DEFAULT_MCP_URL
+from check_live_server import compare
+
+TOOLS = json.loads((ROOT / "mcp/tools.json").read_text(encoding="utf-8"))["tools"]
+TOOL_NAMES = {tool["name"] for tool in TOOLS}
+TOOL_NAME = re.compile(r"`((?:get|list|find|search|request|set|export|preview)_[a-z_]+)`")
+
+
+def skill_text(skill: str, name: str) -> str:
+    return (PACKAGE / "skills" / skill / name).read_text(encoding="utf-8")
+
+
+class SkillCatalogTests(unittest.TestCase):
+    def test_skills_name_only_catalog_tools(self):
+        for skill in SKILLS:
+            for name in ("SKILL.md", "references/tools.md"):
+                with self.subTest(skill=skill, file=name):
+                    unknown = set(TOOL_NAME.findall(skill_text(skill, name))) - TOOL_NAMES
+                    self.assertEqual(unknown, set())
+
+    def test_skill_references_cover_every_tool(self):
+        covered = set()
+        for skill in SKILLS:
+            covered |= set(TOOL_NAME.findall(skill_text(skill, "references/tools.md")))
+        covered.add("list_connected_shops")
+        self.assertEqual(TOOL_NAMES - covered, set())
+
+    def test_skill_front_matter_matches_its_folder(self):
+        for skill in SKILLS:
+            with self.subTest(skill=skill):
+                text = skill_text(skill, "SKILL.md")
+                match = re.match(r"---\nname: (.+)\ndescription: (.+)\n---\n", text)
+                self.assertIsNotNone(match)
+                self.assertEqual(match.group(1), skill)
+                description = match.group(2)
+                self.assertLessEqual(len(description), 1024)
+                self.assertNotIn(": ", description)
+                self.assertIn("(references/tools.md)", text)
+
+    def test_chatgpt_requests_exactly_the_catalog_scopes(self):
+        requested = BUDY_MCP["oauth"]["clients"]["chatgpt"]["defaultScopes"]
+        self.assertEqual(len(requested), len(set(requested)))
+        needed = {scope for tool in TOOLS for scope in tool["scopes"]} | {"offline_access"}
+        self.assertEqual(set(requested), needed)
+        bundle = make_bundles(PACKAGE, DEFAULT_MCP_URL)["openai-public"]
+        auth = json.loads(bundle["mcp.json"])["mcpServers"]["budy"]["extensions"]["com.openai"]["auth"]
+        self.assertEqual(auth["defaultScopes"], requested)
+
+    def test_live_check_reports_scopes_the_server_does_not_offer(self):
+        tools = [{"name": "a", "scopes": ["x"]}, {"name": "b", "scopes": ["x", "y"]}]
+        self.assertEqual(compare(["x", "y", "offline_access"], {"x"}, tools), (["y"], ["b"]))
+        self.assertEqual(compare(["x", "offline_access"], {"x", "y"}, tools), ([], []))
+
+
+if __name__ == "__main__":
+    unittest.main()

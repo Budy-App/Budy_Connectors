@@ -1,8 +1,9 @@
 # Budy POS for Grok Bot
 
-Ask about your Budy shop's sales, inventory, invoices, shift cash and user
-counts. Budy checks your current permissions on every call. Reports use the
-shop's currency, trading dates and synced records.
+Ask about your Budy shop's sales, inventory, invoices, shift cash, staff and
+expenses, and confirm changes to the shop as its owner. Budy checks your
+current permissions on every call. Reports use the shop's currency, trading
+dates and synced records.
 
 ## Connect a shop
 
@@ -15,8 +16,9 @@ shop's currency, trading dates and synced records.
 3. Select the shops you want to connect and review the requested permissions.
    The connector uses `https://api.budy.app/mcp`.
 4. Attach **Budy POS** to your task with `@` and ask for the
-   **business-reports** skill. Name a connected shop in each report request.
-   Start by checking the shop, currency and trading timezone.
+   **shop-reports**, **shop-management** or **shop-expenses** skill. Name a
+   connected shop in each request. Start by checking the shop, currency and
+   trading timezone.
 
 ## Try a report
 
@@ -24,11 +26,13 @@ shop's currency, trading dates and synced records.
 - Which products are low in stock at `Shop name`?
 - Export the expiring batches at `Shop name` as a CSV.
 - How did the cash drawers at `Shop name` reconcile yesterday?
+- Raise the price of the 250 g House Blend at `Shop name` to 180.
 
 Data from offline or still-syncing tills can be incomplete. Check the dates,
-sync status and any missing-cost warnings in your reports. To change one
-variant's low-stock threshold, you need the applicable Budy permissions and
-consent. Confirm the exact variant and the new threshold before applying it.
+sync status and any missing-cost warnings in your reports. Changes need the
+applicable Budy permissions and consent. Grok Bot shows the exact shop, item,
+current value and new value, and Budy applies the change only after you
+confirm it.
 
 Disconnect Budy POS in **Connect apps** to stop using it from Grok Bot. If your
 Budy build has **Settings → Connected apps**, you can revoke its Budy grant there.

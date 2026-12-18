@@ -1,34 +1,47 @@
 # Budy Connectors
 
 Budy POS connects Claude, Grok Bot and ChatGPT to the same authenticated
-reporting service. Sign in with Budy and approve access to the shops you want
-to connect. Each provider package includes the `business-reports` skill.
+Budy service for shop reports and owner-confirmed shop changes. Sign in with
+Budy and approve access to the shops you want to connect. Packages built from
+this source include the `shop-reports`, `shop-management` and `shop-expenses`
+skills. The Claude and Grok Bot folders keep the earlier versions their
+directory submissions use.
 
-| Provider | Package | MCP configuration | Imported version |
+| Provider | Package | MCP configuration | Version |
 | --- | --- | --- | --- |
 | Claude | [Claude package](claude/) | [`.mcp.json`](claude/.mcp.json) | [0.2.4](https://github.com/Budy-App/Budy_Claude_Connector/tree/5dcdc9e091d2dbc607f979bd4123a2e27e111061) |
 | Grok Bot | [Grok Bot package](grok-bot/) | [`mcp.json`](grok-bot/mcp.json) | [0.2.4](https://github.com/Budy-App/Budy_Grok_Bot_Connector/tree/8bd38d08159cc84565dd564f54cb9222803d4f04) |
-| ChatGPT | [ChatGPT package](chatgpt/) | [`mcp.json`](chatgpt/mcp.json) | [0.3.0](https://github.com/Budy-App/Budy_ChatGPT_Connector/tree/14279b3b3d4772245410e8efba0153a38050c3e7) |
+| ChatGPT | [ChatGPT package](chatgpt/) | [`mcp.json`](chatgpt/mcp.json) | 0.4.0, built from this source |
 
 ## Public MCP configuration
 
 [The server catalog](mcp/servers.json) records the Budy POS endpoint, transport,
-OAuth discovery URLs and public client settings. Use `https://api.budy.app/mcp`
+OAuth discovery URLs and public client settings. [The tool catalog](mcp/tools.json)
+lists every tool the server can offer, with its OAuth scopes; a connection sees
+the tools its shop, role and approved scopes allow. Use `https://api.budy.app/mcp`
 as the remote server URL for an MCP client that supports Streamable HTTP and
 the matching OAuth registration. The package configuration files use each
 provider's format.
 
 ## Build the packages
 
-Edit the shared reporting skill, manifests and assets in [`budy-business/`](budy-business/).
+Edit the shared skills, manifests and assets in [`budy-business/`](budy-business/).
 Edit public endpoint and OAuth settings in [`mcp/servers.json`](mcp/servers.json).
-Run with Python 3.9 or later.
+Run with Python 3.9 or later. The tests check that the skills name only tools
+in the tool catalog, that together they cover every tool, and that the ChatGPT
+package requests exactly the scopes those tools need.
 
 ```sh
 python -m unittest -v
 python build_bundles.py
 claude plugin validate build/claude/budy-business
+python check_live_server.py
 ```
+
+`check_live_server.py` reads the server's published OAuth metadata and fails
+when the ChatGPT package requests a scope the server does not offer. The
+server refuses the whole sign-in in that case, so run it against the release
+endpoint before uploading a ChatGPT package.
 
 The builder writes extracted packages, ZIPs and checksums under `build/`.
 It uses the production URL by default. For a different configured HTTPS

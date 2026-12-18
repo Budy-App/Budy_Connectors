@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "budy-business",
-  "version": "0.3.0",
-  "description": "Check your Budy shop's revenue, inventory, invoices, shift cash and user counts, and update a variant's low-stock threshold.",
+  "version": "0.4.0",
+  "description": "Run your Budy shop: sales, stock, cash and expense reports, plus owner-confirmed changes to products, prices, stock, offers, staff, settings, expenses and refunds.",
   "author": {
     "name": "Budy",
     "email": "support@budy.app",
@@ -11,17 +11,20 @@
   "homepage": "https://budy.app",
   "keywords": [
     "budy",
+    "pos",
     "sales",
     "inventory",
     "retail",
-    "reports"
+    "reports",
+    "expenses",
+    "shop management"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Budy POS",
-        "shortDescription": "Sales and inventory reports",
-        "longDescription": "Connect your Budy account, select a shop and ask about revenue, inventory, invoices and shift cash. Review a proposed low-stock threshold change before applying it. Your Budy role controls access, including access to user counts.",
+        "shortDescription": "Shop reports and management",
+        "longDescription": "Connect your Budy account, select a shop and ask about sales, stock, invoices, shift cash, expenses and profit. As the shop owner you can also review and confirm changes to products, prices, stock, offers, staff, shop settings, expenses, and invoice voids and refunds. Budy applies only the changes you confirm, and your Budy role and approved permissions decide what is available.",
         "developerName": "Budy",
         "category": "Productivity",
         "capabilities": [
@@ -37,7 +40,7 @@
         "defaultPrompt": [
           "How were my shop's sales yesterday?",
           "Which products are low in stock?",
-          "How did my shop's cash drawers reconcile yesterday?"
+          "Update the price of one of my products"
         ]
       }
     }

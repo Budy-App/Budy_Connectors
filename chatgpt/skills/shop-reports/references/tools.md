@@ -1,6 +1,7 @@
-# Budy business tools
+# Budy reporting tools
 
-Follow the connected server's live tool schemas.
+Follow the connected server's live tool schemas. These tools read the shop and
+change nothing.
 
 `list_connected_shops` takes no arguments and returns
 `{ "shops": [{ "shopId": "<UUID>", "name": "<shop name>" }] }`. When more than
@@ -25,9 +26,7 @@ approved shop. A single-shop connection can omit it. Older servers that lack
 | `get_user_summary` | Shop selection | Counts of synced staff and members by role |
 | `list_shop_staff` | optional `staffRole`, `limit`, `offset` | Staff display names, roles and Budy IDs. Requires separate consent. |
 | `list_shop_offers` | optional `limit`, `offset` | Saved offer names, status codes, dates and usage. Requires separate consent. |
-| `get_shop_offer` | `offerGuid` | Saved discount configuration and revision used for an offer edit. Requires separate consent and command availability. |
 | `get_variant_cost` | `variantGuid` | Exact current catalogue cost with pricing permission and separate consent |
-| `set_inventory_low_stock_threshold` | `variantGuid`, `expectedThreshold`, `newThreshold` | Confirm a new threshold for one active tracked variant in its existing units |
 
 `from`/`to` are inclusive `YYYY-MM-DD` trading dates, maximum 366 days.
 `tradingDate` uses the shop's timezone and business-day cutoff. If a receipt
@@ -59,8 +58,7 @@ breakdowns attribute net refunds to the original sale. Supplier grouping uses
 stock-adjustment event prices before tax. Respect the returned accounting basis.
 
 Each selected shop is checked against the OAuth grant and current membership,
-entitlement and permissions. User counts require the Budy user-management
-permission. Threshold changes require both inventory read and threshold write
-OAuth scopes and their matching Budy permissions. Product identities and
-observed thresholds come from `get_inventory_status` for the same shop.
-Inventory CSV requires both `budy.inventory.read` and `budy.inventory.export`.
+entitlement and permissions. User counts and the staff list require the Budy
+user-management permission. Catalogue costs require the pricing permission and
+the offer list requires the discount permission. Inventory CSV requires both
+`budy.inventory.read` and `budy.inventory.export`.

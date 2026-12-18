@@ -1,0 +1,1182 @@
+{
+  "server": "budy",
+  "tools": [
+    {
+      "name": "list_connected_shops",
+      "title": "Connected shops",
+      "readOnly": true,
+      "destructive": false,
+      "scopes": []
+    },
+    {
+      "name": "get_business_context",
+      "title": "Shop reporting context",
+      "readOnly": true,
+      "destructive": false,
+      "scopes": [
+        "budy.context.read"
+      ]
+    },
+    {
+      "name": "get_sales_summary",
+      "title": "Sales summary",
+      "readOnly": true,
+      "destructive": false,
+      "scopes": [
+        "budy.sales.read"
+      ]
+    },
+    {
+      "name": "get_sales_breakdown",
+      "title": "Sales breakdown",
+      "readOnly": true,
+      "destructive": false,
+      "scopes": [
+        "budy.sales.read"
+      ]
+    },
+    {
+      "name": "get_product_performance",
+      "title": "Product performance",
+      "readOnly": true,
+      "destructive": false,
+      "scopes": [
+        "budy.sales.read",
+        "budy.inventory.read"
+      ]
+    },
+    {
+      "name": "get_inventory_status",
+      "title": "Inventory status",
+      "readOnly": true,
+      "destructive": false,
+      "scopes": [
+        "budy.inventory.read"
+      ]
+    },
+    {
+      "name": "list_invoices",
+      "title": "Find invoices",
+      "readOnly": true,
+      "destructive": false,
+      "scopes": [
+        "budy.sales.read"
+      ]
+    },
+    {
+      "name": "get_invoice",
+      "title": "Invoice details",
+      "readOnly": true,
+      "destructive": false,
+      "scopes": [
+        "budy.sales.read"
+      ]
+    },
+    {
+      "name": "get_cash_summary",
+      "title": "Cash and shift summary",
+      "readOnly": true,
+      "destructive": false,
+      "scopes": [
+        "budy.cash.read"
+      ]
+    },
+    {
+      "name": "get_sales_trend",
+      "title": "Sales and payment trends",
+      "readOnly": true,
+      "destructive": false,
+      "scopes": [
+        "budy.sales.read"
+      ]
+    },
+    {
+      "name": "export_sales_csv",
+      "title": "Export sales documents as CSV",
+      "readOnly": true,
+      "destructive": false,
+      "scopes": [
+        "budy.sales.export",
+        "budy.sales.read"
+      ]
+    },
+    {
+      "name": "export_inventory_csv",
+      "title": "Export inventory as CSV",
+      "readOnly": true,
+      "destructive": false,
+      "scopes": [
+        "budy.inventory.export",
+        "budy.inventory.read"
+      ]
+    },
+    {
+      "name": "get_variant_cost",
+      "title": "Look up a variant's catalogue cost",
+      "readOnly": true,
+      "destructive": false,
+      "scopes": [
+        "budy.catalogue.cost.read"
+      ]
+    },
+    {
+      "name": "list_shop_staff",
+      "title": "List shop staff",
+      "readOnly": true,
+      "destructive": false,
+      "scopes": [
+        "budy.staff.read"
+      ]
+    },
+    {
+      "name": "list_shop_offers",
+      "title": "List shop offers",
+      "readOnly": true,
+      "destructive": false,
+      "scopes": [
+        "budy.offers.read"
+      ]
+    },
+    {
+      "name": "get_user_summary",
+      "title": "Shop user counts",
+      "readOnly": true,
+      "destructive": false,
+      "scopes": [
+        "budy.users.read"
+      ]
+    },
+    {
+      "name": "set_inventory_low_stock_threshold",
+      "title": "Set a variant's low-stock threshold",
+      "readOnly": false,
+      "destructive": true,
+      "scopes": [
+        "budy.inventory.threshold.write",
+        "budy.inventory.read"
+      ]
+    },
+    {
+      "name": "get_expense_context",
+      "title": "Expense setup and categories",
+      "readOnly": true,
+      "destructive": false,
+      "scopes": [
+        "budy.expenses.read"
+      ]
+    },
+    {
+      "name": "get_expense_summary",
+      "title": "Expense summary",
+      "readOnly": true,
+      "destructive": false,
+      "scopes": [
+        "budy.expenses.read"
+      ]
+    },
+    {
+      "name": "list_expenses",
+      "title": "Expense lines",
+      "readOnly": true,
+      "destructive": false,
+      "scopes": [
+        "budy.expenses.read"
+      ]
+    },
+    {
+      "name": "get_expense",
+      "title": "Expense line",
+      "readOnly": true,
+      "destructive": false,
+      "scopes": [
+        "budy.expenses.read"
+      ]
+    },
+    {
+      "name": "list_recurring_expenses",
+      "title": "Recurring expenses",
+      "readOnly": true,
+      "destructive": false,
+      "scopes": [
+        "budy.expenses.read"
+      ]
+    },
+    {
+      "name": "list_till_pay_outs",
+      "title": "Till pay-outs without an expense",
+      "readOnly": true,
+      "destructive": false,
+      "scopes": [
+        "budy.expenses.read"
+      ]
+    },
+    {
+      "name": "get_profit_and_loss",
+      "title": "Profit and loss",
+      "readOnly": true,
+      "destructive": false,
+      "scopes": [
+        "budy.expenses.read",
+        "budy.sales.read"
+      ]
+    },
+    {
+      "name": "export_expenses_csv",
+      "title": "Export expenses as CSV",
+      "readOnly": true,
+      "destructive": false,
+      "scopes": [
+        "budy.expenses.export",
+        "budy.expenses.read"
+      ]
+    },
+    {
+      "name": "request_product_creation",
+      "title": "Request a product creation",
+      "readOnly": false,
+      "destructive": false,
+      "scopes": [
+        "budy.commands.product.request",
+        "budy.commands.read"
+      ]
+    },
+    {
+      "name": "request_price_change",
+      "title": "Request a price change",
+      "readOnly": false,
+      "destructive": true,
+      "scopes": [
+        "budy.commands.price.request",
+        "budy.commands.read"
+      ]
+    },
+    {
+      "name": "get_variant_price_change_context",
+      "title": "Get variant price change context",
+      "readOnly": true,
+      "destructive": false,
+      "scopes": [
+        "budy.catalogue.read"
+      ]
+    },
+    {
+      "name": "request_variant_price_changes",
+      "title": "Request variant price changes",
+      "readOnly": false,
+      "destructive": true,
+      "scopes": [
+        "budy.commands.price.request",
+        "budy.commands.read"
+      ]
+    },
+    {
+      "name": "request_stock_adjustment",
+      "title": "Request a stock adjustment",
+      "readOnly": false,
+      "destructive": true,
+      "scopes": [
+        "budy.commands.stock.request",
+        "budy.commands.read"
+      ]
+    },
+    {
+      "name": "request_opening_stock",
+      "title": "Add opening stock to a variant",
+      "readOnly": false,
+      "destructive": true,
+      "scopes": [
+        "budy.commands.stock.request",
+        "budy.commands.read"
+      ]
+    },
+    {
+      "name": "get_customer_command",
+      "title": "Check a POS request",
+      "readOnly": true,
+      "destructive": false,
+      "scopes": [
+        "budy.commands.read"
+      ]
+    },
+    {
+      "name": "find_catalogue_variants",
+      "title": "Find catalogue variants",
+      "readOnly": true,
+      "destructive": false,
+      "scopes": [
+        "budy.catalogue.read"
+      ]
+    },
+    {
+      "name": "request_product_rename",
+      "title": "Request a product rename",
+      "readOnly": false,
+      "destructive": true,
+      "scopes": [
+        "budy.commands.product.rename.request",
+        "budy.commands.read"
+      ]
+    },
+    {
+      "name": "request_variant_cost_change",
+      "title": "Request a variant cost change",
+      "readOnly": false,
+      "destructive": true,
+      "scopes": [
+        "budy.commands.variant.cost.request",
+        "budy.commands.read"
+      ]
+    },
+    {
+      "name": "get_shop_offer",
+      "title": "Read shop offer details",
+      "readOnly": true,
+      "destructive": false,
+      "scopes": [
+        "budy.offers.details.read"
+      ]
+    },
+    {
+      "name": "search_shop_offer_targets",
+      "title": "Search shop offer targets",
+      "readOnly": true,
+      "destructive": false,
+      "scopes": [
+        "budy.offers.details.read"
+      ]
+    },
+    {
+      "name": "request_edit_offer",
+      "title": "Request an offer edit",
+      "readOnly": false,
+      "destructive": true,
+      "scopes": [
+        "budy.commands.offer.edit.request",
+        "budy.offers.details.read",
+        "budy.commands.read"
+      ]
+    },
+    {
+      "name": "request_offer_creation",
+      "title": "Request a new shop offer",
+      "readOnly": false,
+      "destructive": false,
+      "scopes": [
+        "budy.commands.offer.create.request",
+        "budy.commands.read"
+      ]
+    },
+    {
+      "name": "request_offer_removal",
+      "title": "Request removal of a shop offer",
+      "readOnly": false,
+      "destructive": true,
+      "scopes": [
+        "budy.commands.offer.remove.request",
+        "budy.offers.details.read",
+        "budy.commands.read"
+      ]
+    },
+    {
+      "name": "request_offer_status_change",
+      "title": "Request activation or pause of a shop offer",
+      "readOnly": false,
+      "destructive": true,
+      "scopes": [
+        "budy.commands.offer.edit.request",
+        "budy.offers.details.read",
+        "budy.commands.read"
+      ]
+    },
+    {
+      "name": "get_shop_setting",
+      "title": "Read shop setting",
+      "readOnly": true,
+      "destructive": false,
+      "scopes": [
+        "budy.shop.settings.read"
+      ]
+    },
+    {
+      "name": "request_shop_identity_setting_change",
+      "title": "Request a shop identity setting change",
+      "readOnly": false,
+      "destructive": true,
+      "scopes": [
+        "budy.commands.shop.identity.request",
+        "budy.shop.settings.read",
+        "budy.commands.read"
+      ]
+    },
+    {
+      "name": "request_shop_operations_setting_change",
+      "title": "Request a shop operations setting change",
+      "readOnly": false,
+      "destructive": true,
+      "scopes": [
+        "budy.commands.shop.operations.request",
+        "budy.shop.settings.read",
+        "budy.commands.read"
+      ]
+    },
+    {
+      "name": "get_membership_settings",
+      "title": "Read membership settings",
+      "readOnly": true,
+      "destructive": false,
+      "scopes": [
+        "budy.shop.settings.read"
+      ]
+    },
+    {
+      "name": "request_membership_settings_change",
+      "title": "Request a membership setting change",
+      "readOnly": false,
+      "destructive": true,
+      "scopes": [
+        "budy.commands.shop.operations.request",
+        "budy.shop.settings.read",
+        "budy.commands.read"
+      ]
+    },
+    {
+      "name": "get_stash_packing_rules",
+      "title": "Read Stash packing rules",
+      "readOnly": true,
+      "destructive": false,
+      "scopes": [
+        "budy.shop.settings.read"
+      ]
+    },
+    {
+      "name": "request_stash_packing_rule_change",
+      "title": "Request a Stash packing rule change",
+      "readOnly": false,
+      "destructive": true,
+      "scopes": [
+        "budy.commands.shop.operations.request",
+        "budy.shop.settings.read",
+        "budy.commands.read"
+      ]
+    },
+    {
+      "name": "list_cash_registers",
+      "title": "List cash registers",
+      "readOnly": true,
+      "destructive": false,
+      "scopes": [
+        "budy.shop.settings.read"
+      ]
+    },
+    {
+      "name": "get_cash_register_settings",
+      "title": "Read cash register settings",
+      "readOnly": true,
+      "destructive": false,
+      "scopes": [
+        "budy.shop.settings.read"
+      ]
+    },
+    {
+      "name": "request_virtual_cash_register_creation",
+      "title": "Request a virtual cash register",
+      "readOnly": false,
+      "destructive": false,
+      "scopes": [
+        "budy.commands.shop.operations.request",
+        "budy.shop.settings.read",
+        "budy.commands.read"
+      ]
+    },
+    {
+      "name": "request_cash_register_settings_change",
+      "title": "Request a cash register setting change",
+      "readOnly": false,
+      "destructive": true,
+      "scopes": [
+        "budy.commands.shop.operations.request",
+        "budy.shop.settings.read",
+        "budy.commands.read"
+      ]
+    },
+    {
+      "name": "get_shift_inventory_scope",
+      "title": "Read Weigh List locations",
+      "readOnly": true,
+      "destructive": false,
+      "scopes": [
+        "budy.shop.settings.read"
+      ]
+    },
+    {
+      "name": "request_shift_inventory_scope_change",
+      "title": "Request a Weigh List location change",
+      "readOnly": false,
+      "destructive": true,
+      "scopes": [
+        "budy.commands.shop.operations.request",
+        "budy.shop.settings.read",
+        "budy.commands.read"
+      ]
+    },
+    {
+      "name": "get_shop_profile_setting",
+      "title": "Read a shop profile setting",
+      "readOnly": true,
+      "destructive": false,
+      "scopes": [
+        "budy.shop.profile.read"
+      ]
+    },
+    {
+      "name": "request_shop_profile_setting_change",
+      "title": "Request a shop profile setting change",
+      "readOnly": false,
+      "destructive": true,
+      "scopes": [
+        "budy.commands.shop.profile.request",
+        "budy.shop.profile.read",
+        "budy.commands.read"
+      ]
+    },
+    {
+      "name": "list_shop_catalogue_categories",
+      "title": "Read online catalogue categories",
+      "readOnly": true,
+      "destructive": false,
+      "scopes": [
+        "budy.shop.settings.read"
+      ]
+    },
+    {
+      "name": "request_shop_catalogue_visibility_change",
+      "title": "Request a change to online catalogue visibility",
+      "readOnly": false,
+      "destructive": true,
+      "scopes": [
+        "budy.commands.shop.catalogue.request",
+        "budy.shop.settings.read",
+        "budy.commands.read"
+      ]
+    },
+    {
+      "name": "get_checkout_weight_settings",
+      "title": "Read checkout weight settings",
+      "readOnly": true,
+      "destructive": false,
+      "scopes": [
+        "budy.shop.settings.read"
+      ]
+    },
+    {
+      "name": "request_checkout_weight_setting_change",
+      "title": "Request a checkout weight setting change",
+      "readOnly": false,
+      "destructive": true,
+      "scopes": [
+        "budy.commands.shop.checkout.weight.request",
+        "budy.shop.settings.read",
+        "budy.commands.read"
+      ]
+    },
+    {
+      "name": "get_shift_closing_settings",
+      "title": "Read shift closing settings",
+      "readOnly": true,
+      "destructive": false,
+      "scopes": [
+        "budy.shop.settings.read"
+      ]
+    },
+    {
+      "name": "request_shift_closing_settings_change",
+      "title": "Request a shift closing setting change",
+      "readOnly": false,
+      "destructive": true,
+      "scopes": [
+        "budy.commands.shop.closing.request",
+        "budy.shop.settings.read",
+        "budy.commands.read"
+      ]
+    },
+    {
+      "name": "get_shop_access_controls",
+      "title": "Read shop access controls",
+      "readOnly": true,
+      "destructive": false,
+      "scopes": [
+        "budy.shop.settings.read"
+      ]
+    },
+    {
+      "name": "request_shop_access_control_change",
+      "title": "Request a shop access control change",
+      "readOnly": false,
+      "destructive": true,
+      "scopes": [
+        "budy.commands.shop.access.request",
+        "budy.shop.settings.read",
+        "budy.commands.read"
+      ]
+    },
+    {
+      "name": "get_card_fee_settings",
+      "title": "Read card and QR fee settings",
+      "readOnly": true,
+      "destructive": false,
+      "scopes": [
+        "budy.shop.settings.read"
+      ]
+    },
+    {
+      "name": "request_card_fee_settings_change",
+      "title": "Request a card and QR fee change",
+      "readOnly": false,
+      "destructive": true,
+      "scopes": [
+        "budy.commands.shop.card_fee.request",
+        "budy.shop.settings.read",
+        "budy.commands.read"
+      ]
+    },
+    {
+      "name": "get_shop_preference",
+      "title": "Read shop currency or languages",
+      "readOnly": true,
+      "destructive": false,
+      "scopes": [
+        "budy.shop.settings.read"
+      ]
+    },
+    {
+      "name": "request_shop_currency_change",
+      "title": "Request a shop currency change",
+      "readOnly": false,
+      "destructive": true,
+      "scopes": [
+        "budy.commands.shop.preferences.request",
+        "budy.shop.settings.read",
+        "budy.commands.read"
+      ]
+    },
+    {
+      "name": "request_shop_language_change",
+      "title": "Request a shop language change",
+      "readOnly": false,
+      "destructive": true,
+      "scopes": [
+        "budy.commands.shop.preferences.request",
+        "budy.shop.settings.read",
+        "budy.commands.read"
+      ]
+    },
+    {
+      "name": "get_shop_collection_workspace",
+      "title": "Browse shop tax collections",
+      "readOnly": true,
+      "destructive": false,
+      "scopes": [
+        "budy.shop.settings.read"
+      ]
+    },
+    {
+      "name": "preview_shop_collection_change",
+      "title": "Preview a shop tax collection change",
+      "readOnly": true,
+      "destructive": false,
+      "scopes": [
+        "budy.shop.settings.read"
+      ]
+    },
+    {
+      "name": "request_shop_collection_change",
+      "title": "Request a shop tax collection change",
+      "readOnly": false,
+      "destructive": true,
+      "scopes": [
+        "budy.commands.shop.collection.request",
+        "budy.shop.settings.read",
+        "budy.commands.read"
+      ]
+    },
+    {
+      "name": "get_variant_creation_context",
+      "title": "Read variant creation options",
+      "readOnly": true,
+      "destructive": false,
+      "scopes": [
+        "budy.catalogue.read"
+      ]
+    },
+    {
+      "name": "request_variant_creation",
+      "title": "Request a new product variant",
+      "readOnly": false,
+      "destructive": false,
+      "scopes": [
+        "budy.commands.variant.create.request",
+        "budy.catalogue.read",
+        "budy.commands.read"
+      ]
+    },
+    {
+      "name": "get_flower_product_creation_context",
+      "title": "Read flower product creation context",
+      "readOnly": true,
+      "destructive": false,
+      "scopes": [
+        "budy.strains.read"
+      ]
+    },
+    {
+      "name": "request_flower_product_creation",
+      "title": "Request creation of a flower product",
+      "readOnly": false,
+      "destructive": false,
+      "scopes": [
+        "budy.commands.flower.create.request",
+        "budy.strains.read",
+        "budy.commands.read"
+      ]
+    },
+    {
+      "name": "get_strain_creation_context",
+      "title": "Read new shop strain creation context",
+      "readOnly": true,
+      "destructive": false,
+      "scopes": [
+        "budy.strains.read"
+      ]
+    },
+    {
+      "name": "request_strain_creation",
+      "title": "Request creation of a shop strain",
+      "readOnly": false,
+      "destructive": false,
+      "scopes": [
+        "budy.commands.strain.create.request",
+        "budy.strains.read",
+        "budy.commands.read"
+      ]
+    },
+    {
+      "name": "get_standard_product_creation_context",
+      "title": "Read standard product creation context",
+      "readOnly": true,
+      "destructive": false,
+      "scopes": [
+        "budy.catalogue.read"
+      ]
+    },
+    {
+      "name": "request_standard_product_creation",
+      "title": "Request creation of a standard product",
+      "readOnly": false,
+      "destructive": false,
+      "scopes": [
+        "budy.commands.standard_product.create.request",
+        "budy.catalogue.read",
+        "budy.commands.read"
+      ]
+    },
+    {
+      "name": "get_variant_removal_context",
+      "title": "Read variant removal eligibility",
+      "readOnly": true,
+      "destructive": false,
+      "scopes": [
+        "budy.catalogue.read"
+      ]
+    },
+    {
+      "name": "request_variant_removal",
+      "title": "Request removal of a product variant",
+      "readOnly": false,
+      "destructive": true,
+      "scopes": [
+        "budy.commands.variant.remove.request",
+        "budy.catalogue.read",
+        "budy.commands.read"
+      ]
+    },
+    {
+      "name": "get_product_shop_visibility",
+      "title": "Read product visibility in the online shop",
+      "readOnly": true,
+      "destructive": false,
+      "scopes": [
+        "budy.catalogue.read"
+      ]
+    },
+    {
+      "name": "request_product_shop_visibility_change",
+      "title": "Request a product shop visibility change",
+      "readOnly": false,
+      "destructive": true,
+      "scopes": [
+        "budy.commands.shop.product.visibility.request",
+        "budy.catalogue.read",
+        "budy.commands.read"
+      ]
+    },
+    {
+      "name": "get_product_text_attributes",
+      "title": "Read localized product text",
+      "readOnly": true,
+      "destructive": false,
+      "scopes": [
+        "budy.catalogue.read"
+      ]
+    },
+    {
+      "name": "request_product_text_change",
+      "title": "Request a localized product text change",
+      "readOnly": false,
+      "destructive": true,
+      "scopes": [
+        "budy.commands.product.text.request",
+        "budy.catalogue.read",
+        "budy.commands.read"
+      ]
+    },
+    {
+      "name": "get_variant_attributes",
+      "title": "Read variant attributes",
+      "readOnly": true,
+      "destructive": false,
+      "scopes": [
+        "budy.catalogue.read"
+      ]
+    },
+    {
+      "name": "request_variant_attribute_change",
+      "title": "Request a variant attribute change",
+      "readOnly": false,
+      "destructive": true,
+      "scopes": [
+        "budy.commands.variant.attributes.request",
+        "budy.catalogue.read",
+        "budy.commands.read"
+      ]
+    },
+    {
+      "name": "list_archived_products",
+      "title": "List archived products",
+      "readOnly": true,
+      "destructive": false,
+      "scopes": [
+        "budy.catalogue.read"
+      ]
+    },
+    {
+      "name": "get_product_archive_context",
+      "title": "Read product archive context",
+      "readOnly": true,
+      "destructive": false,
+      "scopes": [
+        "budy.catalogue.read"
+      ]
+    },
+    {
+      "name": "request_product_archive_status_change",
+      "title": "Request a product archive or restore",
+      "readOnly": false,
+      "destructive": true,
+      "scopes": [
+        "budy.commands.product.archive.request",
+        "budy.catalogue.read",
+        "budy.commands.read"
+      ]
+    },
+    {
+      "name": "request_variant_details_change",
+      "title": "Request a variant edit",
+      "readOnly": false,
+      "destructive": true,
+      "scopes": [
+        "budy.commands.variant.details.request",
+        "budy.commands.read"
+      ]
+    },
+    {
+      "name": "list_shop_staff_visibility",
+      "title": "List till staff visibility",
+      "readOnly": true,
+      "destructive": false,
+      "scopes": [
+        "budy.staff.visibility.read"
+      ]
+    },
+    {
+      "name": "request_staff_visibility_change",
+      "title": "Request a till staff visibility change",
+      "readOnly": false,
+      "destructive": true,
+      "scopes": [
+        "budy.commands.staff.visibility.request",
+        "budy.commands.read"
+      ]
+    },
+    {
+      "name": "request_staff_membership_removal",
+      "title": "Request removal of shop staff",
+      "readOnly": false,
+      "destructive": true,
+      "scopes": [
+        "budy.commands.staff.membership.remove.request",
+        "budy.staff.visibility.read",
+        "budy.commands.read"
+      ]
+    },
+    {
+      "name": "request_staff_membership_creation",
+      "title": "Request creation of shop staff",
+      "readOnly": false,
+      "destructive": false,
+      "scopes": [
+        "budy.commands.staff.membership.create.request",
+        "budy.commands.read"
+      ]
+    },
+    {
+      "name": "list_staff_pin_reset_targets",
+      "title": "List staff eligible for a PIN reset",
+      "readOnly": true,
+      "destructive": false,
+      "scopes": [
+        "budy.staff.pin.reset.read"
+      ]
+    },
+    {
+      "name": "request_staff_pin_reset",
+      "title": "Request a staff PIN reset",
+      "readOnly": false,
+      "destructive": true,
+      "scopes": [
+        "budy.commands.staff.pin.reset.request",
+        "budy.staff.pin.reset.read",
+        "budy.commands.read"
+      ]
+    },
+    {
+      "name": "list_staff_nfc_cards",
+      "title": "List active staff NFC cards",
+      "readOnly": true,
+      "destructive": false,
+      "scopes": [
+        "budy.staff.nfc.cards.read"
+      ]
+    },
+    {
+      "name": "request_staff_nfc_card_revocation",
+      "title": "Request revoking a staff NFC card",
+      "readOnly": false,
+      "destructive": true,
+      "scopes": [
+        "budy.commands.staff.nfc.revoke.request",
+        "budy.staff.nfc.cards.read",
+        "budy.commands.read"
+      ]
+    },
+    {
+      "name": "find_shop_strains",
+      "title": "Find shop strains",
+      "readOnly": true,
+      "destructive": false,
+      "scopes": [
+        "budy.strains.read"
+      ]
+    },
+    {
+      "name": "request_strain_description_change",
+      "title": "Request a shop strain description change",
+      "readOnly": false,
+      "destructive": true,
+      "scopes": [
+        "budy.commands.strain.description.request",
+        "budy.commands.read"
+      ]
+    },
+    {
+      "name": "request_strain_basics_change",
+      "title": "Request a shop strain basics change",
+      "readOnly": false,
+      "destructive": true,
+      "scopes": [
+        "budy.commands.strain.basics.request",
+        "budy.strains.read",
+        "budy.commands.read"
+      ]
+    },
+    {
+      "name": "get_listing_strain_profile",
+      "title": "Read listing strain overrides",
+      "readOnly": true,
+      "destructive": false,
+      "scopes": [
+        "budy.strains.read"
+      ]
+    },
+    {
+      "name": "request_listing_strain_profile_change",
+      "title": "Request listing strain overrides",
+      "readOnly": false,
+      "destructive": true,
+      "scopes": [
+        "budy.commands.strain.listing.request",
+        "budy.strains.read",
+        "budy.commands.read"
+      ]
+    },
+    {
+      "name": "get_invoice_reversal_context",
+      "title": "Read invoice reversal eligibility",
+      "readOnly": true,
+      "destructive": false,
+      "scopes": [
+        "budy.invoices.reversal.read"
+      ]
+    },
+    {
+      "name": "preview_invoice_refund",
+      "title": "Preview an invoice refund",
+      "readOnly": true,
+      "destructive": false,
+      "scopes": [
+        "budy.invoices.reversal.read"
+      ]
+    },
+    {
+      "name": "request_invoice_void",
+      "title": "Void a paid invoice",
+      "readOnly": false,
+      "destructive": true,
+      "scopes": [
+        "budy.commands.void.request",
+        "budy.invoices.reversal.read",
+        "budy.commands.read"
+      ]
+    },
+    {
+      "name": "request_invoice_refund",
+      "title": "Refund a paid invoice",
+      "readOnly": false,
+      "destructive": true,
+      "scopes": [
+        "budy.commands.refund.request",
+        "budy.invoices.reversal.read",
+        "budy.commands.read"
+      ]
+    },
+    {
+      "name": "request_expense_creation",
+      "title": "Record an expense",
+      "readOnly": false,
+      "destructive": false,
+      "scopes": [
+        "budy.commands.expense.request",
+        "budy.expenses.read",
+        "budy.commands.read"
+      ]
+    },
+    {
+      "name": "request_expense_edit",
+      "title": "Edit an expense",
+      "readOnly": false,
+      "destructive": true,
+      "scopes": [
+        "budy.commands.expense.request",
+        "budy.expenses.read",
+        "budy.commands.read"
+      ]
+    },
+    {
+      "name": "request_expense_removal",
+      "title": "Remove an expense",
+      "readOnly": false,
+      "destructive": true,
+      "scopes": [
+        "budy.commands.expense.request",
+        "budy.expenses.read",
+        "budy.commands.read"
+      ]
+    },
+    {
+      "name": "request_expense_occurrence_change",
+      "title": "Change a recurring month",
+      "readOnly": false,
+      "destructive": true,
+      "scopes": [
+        "budy.commands.expense.request",
+        "budy.expenses.read",
+        "budy.commands.read"
+      ]
+    },
+    {
+      "name": "request_till_pay_out_expense",
+      "title": "Record a till pay-out as an expense",
+      "readOnly": false,
+      "destructive": false,
+      "scopes": [
+        "budy.commands.expense.request",
+        "budy.expenses.read",
+        "budy.commands.read"
+      ]
+    },
+    {
+      "name": "request_recurring_expense_creation",
+      "title": "Create recurring expenses",
+      "readOnly": false,
+      "destructive": false,
+      "scopes": [
+        "budy.commands.expense.request",
+        "budy.expenses.read",
+        "budy.commands.read"
+      ]
+    },
+    {
+      "name": "request_recurring_expense_edit",
+      "title": "Edit a recurring expense",
+      "readOnly": false,
+      "destructive": true,
+      "scopes": [
+        "budy.commands.expense.request",
+        "budy.expenses.read",
+        "budy.commands.read"
+      ]
+    },
+    {
+      "name": "request_recurring_expense_stop",
+      "title": "Stop a recurring expense",
+      "readOnly": false,
+      "destructive": true,
+      "scopes": [
+        "budy.commands.expense.request",
+        "budy.expenses.read",
+        "budy.commands.read"
+      ]
+    },
+    {
+      "name": "request_expense_category_save",
+      "title": "Save an expense category",
+      "readOnly": false,
+      "destructive": true,
+      "scopes": [
+        "budy.commands.expense.request",
+        "budy.expenses.read",
+        "budy.commands.read"
+      ]
+    },
+    {
+      "name": "request_expense_category_archive",
+      "title": "Archive an expense category",
+      "readOnly": false,
+      "destructive": true,
+      "scopes": [
+        "budy.commands.expense.request",
+        "budy.expenses.read",
+        "budy.commands.read"
+      ]
+    }
+  ]
+}
