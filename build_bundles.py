@@ -93,6 +93,7 @@ def make_bundles(source: Path, endpoint: str) -> dict[str, dict[str, bytes]]:
                 "client": {"mode": chatgpt["mode"]},
                 "authorizationUrl": origin + urlsplit(oauth["authorizationUrl"]).path,
                 "tokenUrl": origin + urlsplit(oauth["tokenUrl"]).path,
+                "resource": endpoint,
                 "oidcEnabled": chatgpt["oidcEnabled"],
                 "defaultScopes": chatgpt["defaultScopes"],
             }}},

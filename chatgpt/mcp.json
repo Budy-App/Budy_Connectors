@@ -13,6 +13,7 @@
             },
             "authorizationUrl": "https://api.budy.app/mcp/connect/authorize",
             "tokenUrl": "https://api.budy.app/connect/token",
+            "resource": "https://api.budy.app/mcp",
             "oidcEnabled": false,
             "defaultScopes": [
               "budy.context.read",
