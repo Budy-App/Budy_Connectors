@@ -1,6 +1,6 @@
 # Budy POS
 
-![Budy POS logo](.claude-plugin/icon.png)
+![Budy POS logo](assets/icon.png)
 
 Ask Claude about sales, inventory, invoices, shift cash, staffing and expenses
 across your Budy shops, and confirm changes to them as the shop owner. The

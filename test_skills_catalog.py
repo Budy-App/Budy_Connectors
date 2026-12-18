@@ -1,3 +1,4 @@
+import hashlib
 import json
 import re
 import unittest
@@ -9,6 +10,7 @@ TOOLS = json.loads((ROOT / "mcp/tools.json").read_text(encoding="utf-8"))["tools
 TOOL_NAMES = {tool["name"] for tool in TOOLS}
 TOOL_NAME = re.compile(r"`((?:get|list|find|search|research|request|set|export|preview)_[a-z_]+)`")
 
+PUBLISHED_ICON_SHA256 = "a8ac9659bc35703da74cd8a7901ce3dc0aa832e2c371cc2b232372e078aa0be0"
 
 STRAIN = re.compile(r"strain|flower|cannabis|\bthc\b|_product_profile", re.I)
 STRAIN_TOOLS = {tool["name"] for tool in TOOLS if tool["name"].endswith(("_product_profile", "_product_profile_change"))}
@@ -74,9 +76,9 @@ class SkillCatalogTests(unittest.TestCase):
         for name, content in bundle.items():
             with self.subTest(file=name):
                 self.assertEqual(checked_in[name], content)
-        # The Claude directory reads the listing icon from this path only.
-        self.assertIn(".claude-plugin/icon.png", bundle)
-        self.assertIn(b"(.claude-plugin/icon.png)", bundle["README.md"])
+        # The Claude directory refuses an update that adds, moves or changes an image.
+        images = {name: hashlib.sha256(content).hexdigest() for name, content in bundle.items() if name.endswith(".png")}
+        self.assertEqual(images, {"assets/icon.png": PUBLISHED_ICON_SHA256})
 
     def test_live_check_reports_scopes_the_server_does_not_offer(self):
         tools = [{"name": "a", "scopes": ["x"]}, {"name": "b", "scopes": ["x", "y"]}]
