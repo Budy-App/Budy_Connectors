@@ -47,6 +47,14 @@ class SkillCatalogTests(unittest.TestCase):
                 self.assertNotIn(": ", description)
                 self.assertIn("(references/tools.md)", text)
 
+    def test_skills_have_no_text_the_claude_directory_reads_as_an_address(self):
+        # It refuses an update whose changed text looks like a link, command or variable.
+        flagged = re.compile(r"https?:|\b[a-z_]+(?:\.[a-z_]+){2,}|<[A-Za-z ]+>|\$\{|&#|```")
+        for name, content in make_bundles(PACKAGE, DEFAULT_MCP_URL)["claude"].items():
+            if name.startswith("skills/"):
+                with self.subTest(file=name):
+                    self.assertEqual(flagged.findall(content.decode("utf-8")), [])
+
     def test_chatgpt_package_leaves_out_the_strain_tools(self):
         requested = BUDY_MCP["oauth"]["clients"]["chatgpt"]["defaultScopes"]
         self.assertEqual(len(requested), len(set(requested)))

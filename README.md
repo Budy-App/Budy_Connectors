@@ -9,9 +9,9 @@ uses.
 
 | Provider | Package | MCP configuration | Version |
 | --- | --- | --- | --- |
-| Claude | [Claude package](claude/) | [`.mcp.json`](claude/.mcp.json) | 0.4.0, published from [Budy Claude Connector](https://github.com/Budy-App/Budy_Claude_Connector) |
+| Claude | [Claude package](claude/) | [`.mcp.json`](claude/.mcp.json) | 0.4.1, published from [Budy Claude Connector](https://github.com/Budy-App/Budy_Claude_Connector) |
 | Grok Bot | [Grok Bot package](grok-bot/) | [`mcp.json`](grok-bot/mcp.json) | [0.2.4](https://github.com/Budy-App/Budy_Grok_Bot_Connector/tree/8bd38d08159cc84565dd564f54cb9222803d4f04) |
-| ChatGPT | [ChatGPT package](chatgpt/) | [`mcp.json`](chatgpt/mcp.json) | 0.4.0, built from this source |
+| ChatGPT | [ChatGPT package](chatgpt/) | [`mcp.json`](chatgpt/mcp.json) | 0.4.1, built from this source; the ChatGPT directory serves 0.4.0 |
 
 ## Public MCP configuration
 

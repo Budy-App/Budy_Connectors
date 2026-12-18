@@ -3,10 +3,9 @@
 Follow the connected server's live tool schemas. These tools read the shop and
 change nothing.
 
-`list_connected_shops` takes no arguments and returns
-`{ "shops": [{ "shopId": "<UUID>", "name": "<shop name>" }] }`. When more than
-one shop is connected, each shop-scoped call requires the `shopId` of one
-approved shop. A single-shop connection can omit it. Older servers that lack
+`list_connected_shops` takes no arguments and returns a `shops` list with the
+`shopId` and `name` of each shop. When more than one shop is connected, each
+shop-scoped call requires the `shopId` of one approved shop. A single-shop connection can omit it. Older servers that lack
 `list_connected_shops` and `shopId` use the shop bound to the connection.
 
 | Tool | Arguments | Purpose |
@@ -60,5 +59,5 @@ stock-adjustment event prices before tax. Respect the returned accounting basis.
 Each selected shop is checked against the OAuth grant and current membership,
 entitlement and permissions. User counts and the staff list require the Budy
 user-management permission. Catalogue costs require the pricing permission and
-the offer list requires the discount permission. Inventory CSV requires both
-`budy.inventory.read` and `budy.inventory.export`.
+the offer list requires the discount permission. Inventory CSV requires both the
+inventory view and inventory export permissions.
