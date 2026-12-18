@@ -4,12 +4,12 @@ Budy POS connects Claude, Grok Bot and ChatGPT to the same authenticated
 Budy service for shop reports and owner-confirmed shop changes. Sign in with
 Budy and approve access to the shops you want to connect. Packages built from
 this source include the `shop-reports`, `shop-management` and `shop-expenses`
-skills. The Claude and Grok Bot folders keep the earlier versions their
-directory submissions use.
+skills. The Grok Bot folder keeps the earlier version its directory submission
+uses.
 
 | Provider | Package | MCP configuration | Version |
 | --- | --- | --- | --- |
-| Claude | [Claude package](claude/) | [`.mcp.json`](claude/.mcp.json) | [0.2.4](https://github.com/Budy-App/Budy_Claude_Connector/tree/5dcdc9e091d2dbc607f979bd4123a2e27e111061) |
+| Claude | [Claude package](claude/) | [`.mcp.json`](claude/.mcp.json) | 0.4.0, published from [Budy Claude Connector](https://github.com/Budy-App/Budy_Claude_Connector) |
 | Grok Bot | [Grok Bot package](grok-bot/) | [`mcp.json`](grok-bot/mcp.json) | [0.2.4](https://github.com/Budy-App/Budy_Grok_Bot_Connector/tree/8bd38d08159cc84565dd564f54cb9222803d4f04) |
 | ChatGPT | [ChatGPT package](chatgpt/) | [`mcp.json`](chatgpt/mcp.json) | 0.4.0, built from this source |
 
@@ -51,8 +51,11 @@ endpoint, pass `--mcp-url`. For a provider release, compare the generated
 package with the corresponding directory and promote the intended version
 after validation. The source version can be ahead of an individual package.
 
-For a new Claude Directory submission, use `Budy-App/Budy_Connectors` with
-plugin path `claude`. Existing submissions keep their recorded source links.
+The [`claude/`](claude/) folder is the built Claude package; the tests fail when
+it differs from the sources. The Claude Directory follows the `main` branch of
+[Budy Claude Connector](https://github.com/Budy-App/Budy_Claude_Connector), which
+holds the same files at its root. To release a version, raise it in both
+`budy-business` manifests, rebuild, copy the package to both places and push.
 The Grok Bot submission uses the [existing root-level package](https://github.com/Budy-App/Budy_Grok_Bot_Connector).
 Use the Budy submission workflow for the ChatGPT review ZIP and provider
 review materials. [Claude Directory instructions](https://claude.com/docs/plugins/submit)

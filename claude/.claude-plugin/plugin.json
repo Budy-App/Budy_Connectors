@@ -1,8 +1,8 @@
 {
   "name": "budy-pos",
   "displayName": "Budy POS",
-  "version": "0.2.4",
-  "description": "Sales, inventory, invoices and cash reports for your Budy shops.",
+  "version": "0.4.0",
+  "description": "Reports, expenses and owner-confirmed shop management for your Budy shops.",
   "author": {
     "name": "BUDY TECH LLC",
     "email": "support@budy.app",
@@ -12,9 +12,11 @@
   "privacyPolicyUrl": "https://budy.app/privacy#budy-pos-ai",
   "keywords": [
     "budy",
+    "pos",
     "sales",
     "inventory",
     "retail",
-    "reports"
+    "reports",
+    "expenses"
   ]
 }

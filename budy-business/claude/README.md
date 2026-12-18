@@ -1,6 +1,6 @@
 # Budy POS
 
-![Budy POS logo](assets/icon.png)
+![Budy POS logo](.claude-plugin/icon.png)
 
 Ask Claude about sales, inventory, invoices, shift cash, staffing and expenses
 across your Budy shops, and confirm changes to them as the shop owner. The
@@ -20,7 +20,8 @@ connection, use `https://api.budy.app/mcp` with Claude's published OAuth
 identity. Sign in with your Budy password or a linked Google or Apple Account.
 Select the shops you want Claude to access, then review the permissions and
 approve. Budy checks the selected shop and your current permissions on every
-call.
+call. If you connected Budy POS before version 0.4.0, disconnect it and connect
+again to approve the new permissions.
 
 With the plugin installed, choose one of the skills above and try one of these
 prompts.

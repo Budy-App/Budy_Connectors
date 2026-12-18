@@ -110,10 +110,8 @@ def make_bundles(source: Path, endpoint: str) -> dict[str, dict[str, bytes]]:
     chatgpt_files = {
         name: read_source(source, f"chatgpt/{name}").replace(b"\r\n", b"\n") for name in CHATGPT_SKILL_FILES
     }
-    directory_files = {
-        "LICENSE": read_source(source, "LICENSE").replace(b"\r\n", b"\n"),
-        "assets/icon.png": read_source(source, "assets/directory-icon.png"),
-    } | skill_files
+    license_file = read_source(source, "LICENSE").replace(b"\r\n", b"\n")
+    directory_icon = read_source(source, "assets/directory-icon.png")
     readmes = {
         provider: (
             read_source(source, f"{provider}/README.md")
@@ -125,17 +123,22 @@ def make_bundles(source: Path, endpoint: str) -> dict[str, dict[str, bytes]]:
     return {
         "openai-public": shared | chatgpt_files | {
             "README.md": readmes["chatgpt"],
-            "LICENSE": directory_files["LICENSE"],
+            "LICENSE": license_file,
             "plugin.json": json_bytes(public_openai),
             "mcp.json": json_bytes(openai_mcp),
         },
-        "claude": directory_files | {
+        # The Claude directory reads the listing icon from .claude-plugin/icon.png.
+        "claude": skill_files | {
             "README.md": readmes["claude"],
+            "LICENSE": license_file,
+            ".claude-plugin/icon.png": directory_icon,
             ".claude-plugin/plugin.json": json_bytes(claude),
             ".mcp.json": json_bytes({"mcpServers": {"budy": {"type": "http", "url": endpoint}}}),
         },
-        "grok-bot": directory_files | {
+        "grok-bot": skill_files | {
             "README.md": readmes["grok-bot"],
+            "LICENSE": license_file,
+            "assets/icon.png": directory_icon,
             ".cursor-plugin/plugin.json": json_bytes(grok_manifest),
             "mcp.json": json_bytes({"mcpServers": {"budy": {
                 "url": endpoint, "auth": {"CLIENT_ID": GROK_BOT_CLIENT_ID},

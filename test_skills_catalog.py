@@ -62,6 +62,22 @@ class SkillCatalogTests(unittest.TestCase):
                 checked_in = (ROOT / "chatgpt" / name).read_text(encoding="utf-8")
                 self.assertEqual(checked_in, content)
 
+    def test_checked_in_claude_package_is_the_built_one(self):
+        bundle = make_bundles(PACKAGE, DEFAULT_MCP_URL)["claude"]
+        folder = ROOT / "claude"
+        checked_in = {
+            path.relative_to(folder).as_posix(): path.read_bytes().replace(b"\r\n", b"\n")
+            if path.suffix != ".png" else path.read_bytes()
+            for path in folder.rglob("*") if path.is_file()
+        }
+        self.assertEqual(sorted(checked_in), sorted(bundle))
+        for name, content in bundle.items():
+            with self.subTest(file=name):
+                self.assertEqual(checked_in[name], content)
+        # The Claude directory reads the listing icon from this path only.
+        self.assertIn(".claude-plugin/icon.png", bundle)
+        self.assertIn(b"(.claude-plugin/icon.png)", bundle["README.md"])
+
     def test_live_check_reports_scopes_the_server_does_not_offer(self):
         tools = [{"name": "a", "scopes": ["x"]}, {"name": "b", "scopes": ["x", "y"]}]
         self.assertEqual(compare(["x", "y", "offline_access"], {"x"}, tools), (["y"], ["b"]))
