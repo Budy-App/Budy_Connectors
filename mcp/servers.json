@@ -54,6 +54,7 @@
             "budy.commands.shop.collection.request",
             "budy.commands.variant.create.request",
             "budy.strains.read",
+            "budy.strains.research",
             "budy.commands.flower.create.request",
             "budy.commands.strain.create.request",
             "budy.commands.standard_product.create.request",

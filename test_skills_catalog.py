@@ -7,7 +7,7 @@ from check_live_server import compare
 
 TOOLS = json.loads((ROOT / "mcp/tools.json").read_text(encoding="utf-8"))["tools"]
 TOOL_NAMES = {tool["name"] for tool in TOOLS}
-TOOL_NAME = re.compile(r"`((?:get|list|find|search|request|set|export|preview)_[a-z_]+)`")
+TOOL_NAME = re.compile(r"`((?:get|list|find|search|research|request|set|export|preview)_[a-z_]+)`")
 
 
 def skill_text(skill: str, name: str) -> str:

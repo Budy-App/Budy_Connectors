@@ -90,12 +90,22 @@ the same steps: read, show, confirm, send, report. Pick the tools from
 - Use status-only offer reads for a pause or activation when old terms cannot
   be decoded. An active status still depends on schedule, limits, and
   applicable targets.
-- Where supported by the connected app, use `find_shop_strains` and the
-  matching creation or listing profile context. Keep shop strain edits scoped
-  to their linked product and strain. For listing profile changes, null inherits
-  the category while an empty object clears its tags. When creating a strain,
-  use the exact registered gallery photo selected by the owner. Budy retains
-  the native catalogue review state.
+- Where supported by the connected app, cannabis strains are handled through
+  the product tools. `get_product_profile` finds saved strains and reads one
+  listing's flavors and effects. `request_product_profile_change` changes one
+  section per request: `description`, `basics` or `flavorsAndEffects`. Keep the
+  edit scoped to the linked product and strain. In `flavorsAndEffects`, null
+  inherits the category while an empty object clears its tags.
+- To create a flower product, send only `savedStrain` or `newStrain` to
+  `get_standard_product_creation_context`, then the same section with a
+  `requestId` to `request_standard_product_creation`. For a new strain, use the
+  exact registered gallery photo selected by the owner. Budy retains the native
+  catalogue review state.
+- Use `research_product_profile` when the owner wants a strain's published
+  profile. It saves nothing. Web lookups count toward the shop's daily limit
+  and can take a few minutes. When the status is `researching`, call again with
+  the same name. Show the owner the values and their sources, and save only
+  what they approve.
 
 ## Staff and shop settings
 

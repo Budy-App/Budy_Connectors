@@ -720,63 +720,27 @@
       ]
     },
     {
-      "name": "get_flower_product_creation_context",
-      "title": "Read flower product creation context",
-      "readOnly": true,
-      "destructive": false,
-      "scopes": [
-        "budy.strains.read"
-      ]
-    },
-    {
-      "name": "request_flower_product_creation",
-      "title": "Request creation of a flower product",
-      "readOnly": false,
-      "destructive": false,
-      "scopes": [
-        "budy.commands.flower.create.request",
-        "budy.strains.read",
-        "budy.commands.read"
-      ]
-    },
-    {
-      "name": "get_strain_creation_context",
-      "title": "Read new shop strain creation context",
-      "readOnly": true,
-      "destructive": false,
-      "scopes": [
-        "budy.strains.read"
-      ]
-    },
-    {
-      "name": "request_strain_creation",
-      "title": "Request creation of a shop strain",
-      "readOnly": false,
-      "destructive": false,
-      "scopes": [
-        "budy.commands.strain.create.request",
-        "budy.strains.read",
-        "budy.commands.read"
-      ]
-    },
-    {
       "name": "get_standard_product_creation_context",
-      "title": "Read standard product creation context",
+      "title": "Read product creation context",
       "readOnly": true,
       "destructive": false,
       "scopes": [
-        "budy.catalogue.read"
+        "budy.catalogue.read",
+        "budy.strains.read"
       ]
     },
     {
       "name": "request_standard_product_creation",
-      "title": "Request creation of a standard product",
+      "title": "Request creation of a product",
       "readOnly": false,
       "destructive": false,
       "scopes": [
         "budy.commands.standard_product.create.request",
         "budy.catalogue.read",
-        "budy.commands.read"
+        "budy.commands.read",
+        "budy.commands.flower.create.request",
+        "budy.strains.read",
+        "budy.commands.strain.create.request"
       ]
     },
     {
@@ -979,8 +943,8 @@
       ]
     },
     {
-      "name": "find_shop_strains",
-      "title": "Find shop strains",
+      "name": "get_product_profile",
+      "title": "Read a product's strain profile",
       "readOnly": true,
       "destructive": false,
       "scopes": [
@@ -988,44 +952,25 @@
       ]
     },
     {
-      "name": "request_strain_description_change",
-      "title": "Request a shop strain description change",
+      "name": "research_product_profile",
+      "title": "Research a strain profile",
+      "readOnly": true,
+      "destructive": false,
+      "scopes": [
+        "budy.strains.research"
+      ]
+    },
+    {
+      "name": "request_product_profile_change",
+      "title": "Request a strain profile change",
       "readOnly": false,
       "destructive": true,
       "scopes": [
         "budy.commands.strain.description.request",
-        "budy.commands.read"
-      ]
-    },
-    {
-      "name": "request_strain_basics_change",
-      "title": "Request a shop strain basics change",
-      "readOnly": false,
-      "destructive": true,
-      "scopes": [
+        "budy.commands.read",
         "budy.commands.strain.basics.request",
         "budy.strains.read",
-        "budy.commands.read"
-      ]
-    },
-    {
-      "name": "get_listing_strain_profile",
-      "title": "Read listing strain overrides",
-      "readOnly": true,
-      "destructive": false,
-      "scopes": [
-        "budy.strains.read"
-      ]
-    },
-    {
-      "name": "request_listing_strain_profile_change",
-      "title": "Request listing strain overrides",
-      "readOnly": false,
-      "destructive": true,
-      "scopes": [
-        "budy.commands.strain.listing.request",
-        "budy.strains.read",
-        "budy.commands.read"
+        "budy.commands.strain.listing.request"
       ]
     },
     {
