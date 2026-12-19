@@ -157,6 +157,15 @@
       ]
     },
     {
+      "name": "report_capability_gap",
+      "title": "Report a missing Budy capability",
+      "readOnly": false,
+      "destructive": false,
+      "scopes": [
+        "budy.context.read"
+      ]
+    },
+    {
       "name": "get_expense_context",
       "title": "Expense setup and categories",
       "readOnly": true,

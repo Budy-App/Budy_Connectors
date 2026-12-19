@@ -1,7 +1,8 @@
 # Budy reporting tools
 
-Follow the connected server's live tool schemas. These tools read the shop and
-change nothing.
+Follow the connected server's live tool schemas. Reporting tools read the shop
+and change nothing; `report_capability_gap` records product feedback when
+enabled on the server.
 
 `list_connected_shops` takes no arguments and returns a `shops` list with the
 `shopId` and `name` of each shop. When more than one shop is connected, each
@@ -26,6 +27,7 @@ shop-scoped call requires the `shopId` of one approved shop. A single-shop conne
 | `list_shop_staff` | optional `staffRole`, `limit`, `offset` | Staff display names, roles and Budy IDs. Requires separate consent. |
 | `list_shop_offers` | optional `limit`, `offset` | Saved offer names, status codes, dates and usage. Requires separate consent. |
 | `get_variant_cost` | `variantGuid` | Exact current catalogue cost with pricing permission and separate consent |
+| `report_capability_gap` | `category`, `topic`, optional `details`, `attemptedTools` | Record a generic capability gap when enabled on the server, without personal data or financial amounts |
 
 `from`/`to` are inclusive `YYYY-MM-DD` trading dates, maximum 366 days.
 `tradingDate` uses the shop's timezone and business-day cutoff. If a receipt
@@ -55,6 +57,12 @@ carry units; do not add grams and pieces into one quantity.
 Sales summaries recognize refunds on the refund processing date; product/category
 breakdowns attribute net refunds to the original sale. Supplier grouping uses
 stock-adjustment event prices before tax. Respect the returned accounting basis.
+
+`report_capability_gap` is listed only when the server enables capability
+feedback. `category` accepts `missing_report`, `missing_write_action`,
+`unsupported_filter`, `data_limit_or_timeout`, `permission_or_scope`,
+`ambiguous_tool` or `other`. Keep `topic` and `details` generic, omitting
+financial figures, names, emails, receipt numbers, notes and credentials.
 
 Each selected shop is checked against the OAuth grant and current membership,
 entitlement and permissions. User counts and the staff list require the Budy

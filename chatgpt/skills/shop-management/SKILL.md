@@ -126,4 +126,6 @@ the same steps: read, show, confirm, send, report. Pick the tools from
 
 If a change is absent from the tools, explain that Budy requires a different
 workflow. Purchase changes and device-specific hardware settings use their
-native Budy workflows.
+native Budy workflows. If `report_capability_gap` is available in this session,
+record the missing workflow with a generic summary and no names, amounts or
+notes.

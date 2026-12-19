@@ -8,7 +8,7 @@ from check_live_server import compare
 
 TOOLS = json.loads((ROOT / "mcp/tools.json").read_text(encoding="utf-8"))["tools"]
 TOOL_NAMES = {tool["name"] for tool in TOOLS}
-TOOL_NAME = re.compile(r"`((?:get|list|find|search|research|request|set|export|preview)_[a-z_]+)`")
+TOOL_NAME = re.compile(r"`((?:get|list|find|search|research|request|report|set|export|preview)_[a-z_]+)`")
 
 PUBLISHED_ICON_SHA256 = "a8ac9659bc35703da74cd8a7901ce3dc0aa832e2c371cc2b232372e078aa0be0"
 
